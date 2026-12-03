@@ -8,8 +8,8 @@ pipeline {
 
     environment {
         AWS_REGION    = 'ap-south-1'
-        S3_BUCKET     = 'frontd1-frontend-porchelvan'
-        CLOUDFRONT_ID = 'E2YUXO4I47OT3F'
+        S3_BUCKET     = 'karan-bucker-2026'
+        CLOUDFRONT_ID = 'E1YPZ3DNYU16VI'
     }
 
     stages {
@@ -17,21 +17,18 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url:    'https://github.com/porchelvan33/Frontd1.git'
+                    url:    'https://github.com/kirubakaran2212/Assessment-Frontend'
             }
         }
 
         stage('Install') {
             steps {
-                dir('frontend') {
                     sh 'npm ci'
                 }
-            }
         }
 
         stage('SonarQube') {
             steps {
-                dir('frontend') {
                     withSonarQubeEnv('SonarQube') {
                         script {
                             def scanner = tool 'SonarScanner'
@@ -43,7 +40,6 @@ pipeline {
                             """
                         }
                     }
-                }
             }
         }
 
@@ -57,9 +53,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                dir('frontend') {
                     sh 'npm run build'
-                }
             }
         }
 
@@ -73,7 +67,7 @@ pipeline {
                     )
                 ]) {
 
-                    dir('frontend') {
+                    script {
                         sh '''
                             aws s3 sync dist/ s3://$S3_BUCKET/ \\
                             --delete \\
