@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         AWS_REGION    = 'ap-south-1'
-        S3_BUCKET     = 'karan-bucker-2026'
+        S3_BUCKET     = 'selvan-bucket-2026'
         CLOUDFRONT_ID = 'E1YPZ3DNYU16VI'
     }
 
